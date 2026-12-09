@@ -10,4 +10,4 @@ Reconverter modelos após editar no Blockbench:
 
 Todas as entidades tem 30 blocos de altura (hitbox em ModEntities, escala visual em ClientEvents).
 
-Morph (basico): `/morph <house_head|house_head_baby|head_sea_monster|cat_nap|mega_horn>` transforma voce no mob (visivel para todos); `/morph reset` volta ao normal. Requer permissao nivel 2 (cheats). A hitbox continua a do jogador; o morph e apenas visual e nao persiste ao reiniciar o servidor.
+Morph (basico): `/morph <house_head|house_head_baby|head_sea_monster|cat_nap|mega_horn>` transforma voce no mob (visivel para todos); `/morph reset` volta ao normal. Requer permissao nivel 2 (cheats). A hitbox do jogador passa a ser a do mob (MorphSizeEvents); o morph nao persiste ao reiniciar o servidor.

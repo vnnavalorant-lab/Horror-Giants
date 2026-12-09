@@ -13,14 +13,13 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.PacketDistributor;
 
-import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
 /** Estado do morph no servidor + comando /morph <mob|reset>. Nao persiste entre reinicios (basico). */
 @Mod.EventBusSubscriber(modid = HeadMobsMod.MOD_ID)
 public final class ServerMorphs {
-    private static final Map<UUID, String> MORPHS = new HashMap<>();
+    private static final Map<UUID, String> MORPHS = MorphState.SERVER;
 
     private ServerMorphs() {}
 
@@ -31,6 +30,7 @@ public final class ServerMorphs {
         } else {
             MORPHS.put(player.getUUID(), morphId);
         }
+        player.refreshDimensions(); // aplica a hitbox nova (ou volta ao normal)
         ModNetwork.CHANNEL.send(PacketDistributor.ALL.noArg(), new MorphPacket(player.getUUID(), morphId));
     }
 

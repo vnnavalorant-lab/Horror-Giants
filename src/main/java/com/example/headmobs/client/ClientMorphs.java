@@ -2,6 +2,7 @@ package com.example.headmobs.client;
 
 import com.example.headmobs.HeadMobsMod;
 import com.example.headmobs.morph.MorphRegistry;
+import com.example.headmobs.morph.MorphState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EntityType;
@@ -25,7 +26,7 @@ import java.util.UUID;
  */
 @Mod.EventBusSubscriber(modid = HeadMobsMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ClientMorphs {
-    private static final Map<UUID, String> MORPHS = new HashMap<>();
+    private static final Map<UUID, String> MORPHS = MorphState.CLIENT;
     private static final Map<UUID, Mob> DUMMIES = new HashMap<>();
 
     private ClientMorphs() {}
@@ -37,6 +38,13 @@ public final class ClientMorphs {
         } else {
             MORPHS.put(player, morphId);
         }
+        refreshSize(player);
+    }
+
+    private static void refreshSize(UUID uuid) {
+        if (Minecraft.getInstance().level == null) return;
+        Player p = Minecraft.getInstance().level.getPlayerByUUID(uuid);
+        if (p != null) p.refreshDimensions();
     }
 
     private static Mob getDummy(Player player) {
@@ -61,7 +69,10 @@ public final class ClientMorphs {
             Player player = Minecraft.getInstance().level.getPlayerByUUID(uuid);
             if (player == null) continue;
             Mob dummy = getDummy(player);
-            if (dummy != null) dummy.walkAnimation.update(player.walkAnimation.speed(), 1.0F);
+            if (dummy == null) continue;
+            dummy.walkAnimation.update(player.walkAnimation.speed(), 1.0F);
+            // jogador pode ter aparecido depois do pacote (ex.: acabou de entrar na area): aplica a hitbox
+            if (player.getBbWidth() != dummy.getType().getDimensions().width) player.refreshDimensions();
         }
     }
 
