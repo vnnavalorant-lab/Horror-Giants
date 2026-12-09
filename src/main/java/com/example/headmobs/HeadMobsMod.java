@@ -6,6 +6,7 @@ import com.example.headmobs.entity.HouseHeadBabyEntity;
 import com.example.headmobs.entity.HouseHeadEntity;
 import com.example.headmobs.entity.MegaHornEntity;
 import com.example.headmobs.registry.ModEntities;
+import com.example.headmobs.morph.ModNetwork;
 import com.example.headmobs.registry.ModItems;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
@@ -23,6 +24,7 @@ public class HeadMobsMod {
 
         ModEntities.ENTITIES.register(modBus);
         ModItems.ITEMS.register(modBus);
+        ModNetwork.register();
 
         modBus.addListener(this::registerAttributes);
         modBus.addListener(this::addCreativeTabItems);
