@@ -71,6 +71,10 @@ public final class ClientMorphs {
             Mob dummy = getDummy(player);
             if (dummy == null) continue;
             dummy.walkAnimation.update(player.walkAnimation.speed(), 1.0F);
+            // O GeckoLib pode decidir walk/idle pelo deslocamento da entidade (isMoving): copia o movimento
+            // real do jogador (posicao atual - posicao do tick anterior; funciona tambem p/ jogadores remotos).
+            dummy.setDeltaMovement(player.getX() - player.xo, player.getY() - player.yo, player.getZ() - player.zo);
+            dummy.setOnGround(player.onGround());
             // jogador pode ter aparecido depois do pacote (ex.: acabou de entrar na area): aplica a hitbox
             if (player.getBbWidth() != dummy.getType().getDimensions().width) player.refreshDimensions();
         }
